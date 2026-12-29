@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#151824"><meta name="description" content="Sherbiny AI - مساعدك الذكي لصياغة الردود باللهجة المصرية">
+<title>Sherbiny AI</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">AI</div><div><b>SHERBINY AI</b><small>SMART MESSAGING</small></div></div>
+ <nav><a class="active" href="#home">⌂ <span>الرئيسية</span></a><a href="#assistant">✦ <span>مساعد الردود</span></a><a href="#accounts">◎ <span>التطبيقات</span></a><a href="#settings">⚙ <span>الإعدادات</span></a><a href="#history">☷ <span>السجل</span></a></nav>
+ <div class="side-foot"><i></i> لوحة التحكم</div>
+</aside>
+<main id="home">
+<header><div><p class="eyebrow">مساعدك الشخصي</p><h1>أهلاً بيك في Sherbiny AI</h1><p class="sub">مساعد ذكي يصيغ ردوداً بطريقتك وباللهجة المصرية.</p></div><div class="profile">SA</div></header>
+<div class="notice"><b>تنبيه:</b> النسخة دي بتولّد اقتراحات ردود فقط. مش بتقرأ أو تبعت رسائل من حساباتك لحد ما نضيف الربط الرسمي لكل منصة.</div>
+<section class="stats">
+ <article><span>✉</span><strong id="totalMessages">0</strong><small>رسائل تم اختبارها</small></article>
+ <article><span>↗</span><strong id="totalReplies">0</strong><small>ردود مقترحة</small></article>
+ <article><span>◎</span><strong id="connectedCount">0</strong><small>تطبيقات مربوطة</small></article>
+</section>
+<section class="panel" id="assistant">
+ <div class="heading"><div><p class="eyebrow">AI ASSISTANT</p><h2>جرّب المساعد الذكي</h2></div><span class="chip" id="aiStatus">جاري الفحص...</span></div>
+ <label for="message">الرسالة اللي وصلتك</label><textarea id="message" rows="3" placeholder="مثال: عامل إيه؟ مختفي ليه؟"></textarea>
+ <div class="two">
+  <div><label for="style">أسلوب الرد</label><select id="style"><option value="طبيعي وبسيط باللهجة المصرية">مصري طبيعي وبسيط</option><option value="ودود وخفيف باللهجة المصرية">ودود وخفيف</option><option value="محترم ورسمي باللهجة المصرية">محترم ورسمي</option><option value="مختصر ومباشر باللهجة المصرية">مختصر ومباشر</option></select></div>
+  <div><label for="context">مين الشخص؟ (اختياري)</label><select id="context"><option>شخص عادي</option><option>صديق</option><option>عميل</option><option>زميل دراسة أو عمل</option><option>شخص من العائلة</option></select></div>
+ </div>
+ <label for="extra">تعليمات إضافية</label><input id="extra" placeholder="مثال: رد باختصار ومن غير إيموجي كتير">
+ <button id="generate" class="primary">✦ إنشاء الرد بالذكاء الاصطناعي</button>
+ <div class="result"><div class="result-top"><b>الرد المقترح</b><button id="copy" class="outline" disabled>نسخ الرد</button></div><p id="reply">الرد هيظهر هنا بعد ما تكتب الرسالة.</p></div>
+ <p class="small muted" id="modeNote">سيتم استخدام محرك الذكاء الاصطناعي إذا كان مفتاح API مضبوطاً على الخادم.</p>
+</section>
+<section class="panel" id="accounts">
+ <div class="heading"><div><p class="eyebrow">INTEGRATIONS</p><h2>التطبيقات</h2></div><span class="chip neutral">بانتظار الربط</span></div>
+ <div class="apps">
+  <div class="app"><div class="app-logo wa">W</div><div><b>WhatsApp</b><small>WhatsApp Business Platform فقط عبر الربط الرسمي</small></div><span>غير مربوط</span></div>
+  <div class="app"><div class="app-logo ig">I</div><div><b>Instagram</b><small>حساب احترافي مؤهل وصلاحيات Meta</small></div><span>غير مربوط</span></div>
+  <div class="app"><div class="app-logo fb">M</div><div><b>Messenger</b><small>صفحة Facebook وصلاحيات Meta</small></div><span>غير مربوط</span></div>
+  <div class="app"><div class="app-logo tg">T</div><div><b>Telegram</b><small>بوت Telegram رسمي</small></div><span>غير مربوط</span></div>
+ </div>
+</section>
+<section class="panel" id="settings">
+ <div class="heading"><div><p class="eyebrow">PREFERENCES</p><h2>إعدادات المساعد</h2></div></div>
+ <label class="toggle"><input id="auto" type="checkbox"><span class="switch"></span><span><b>وضع الرد التلقائي</b><small>غير متاح للإرسال الحقيقي في النسخة الحالية.</small></span></label>
+ <label for="signature">معلومات عن طريقة كلامك</label><textarea id="signature" rows="3" placeholder="اكتب تفضيلاتك في الكلام، مثل: بحب الردود الهادية والواضحة."></textarea>
+ <button id="saveSettings" class="outline">حفظ الإعدادات على الجهاز</button><span id="saved" class="saved"></span>
+</section>
+<section class="panel" id="history"><div class="heading"><div><p class="eyebrow">ACTIVITY</p><h2>آخر التجارب</h2></div><button id="clear" class="outline">مسح السجل</button></div><div id="historyList" class="history-empty">مفيش تجارب لسه.</div></section>
+<footer>SHERBINY AI © 2026 · نسخة أولية</footer>
+</main>
+</div>
+<script src="/app.js"></script>
+</body></html>
